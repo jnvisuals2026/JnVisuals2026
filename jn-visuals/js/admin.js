@@ -16,8 +16,15 @@ sb.auth.getSession().then(({ data }) => show(!!data.session));
 
 $('#login').onsubmit = async e => {
   e.preventDefault();
-  const { error } = await sb.auth.signInWithPassword({ email: $('#email').value, password: $('#pass').value });
-  if (error) $('#lmsg').textContent = 'Email ou palavra-passe incorretos.'; else { $('#lmsg').textContent = ''; show(true); }
+  const { error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#pass').value });
+  if (error) {
+    const m = error.message || '';
+    $('#lmsg').textContent = /invalid login/i.test(m) ? 'Email ou palavra-passe incorretos.'
+      : /not confirmed/i.test(m) ? 'Este email ainda não está confirmado. No Supabase, confirma o utilizador.'
+      : /api key|apikey|jwt/i.test(m) ? 'Chave do Supabase inválida. Confirma o js/config.js.'
+      : /fetch|network/i.test(m) ? 'Não foi possível ligar ao Supabase. Confirma o SUPABASE_URL no js/config.js.'
+      : 'Erro: ' + m;
+  } else { $('#lmsg').textContent = ''; show(true); }
 };
 $('#logout').onclick = async () => { await sb.auth.signOut(); show(false); };
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
@@ -58,30 +65,4 @@ async function loadPf() {
       if (!confirm('Eliminar este trabalho?')) return;
       const { error } = await sb.from('portfolio').delete().eq('id', w.id);
       if (error) return alert('Não foi possível eliminar.');
-      const path = w.image_url.split('/portfolio/')[1];
-      if (path) await sb.storage.from('portfolio').remove([decodeURIComponent(path)]);
-      loadPf();
-    }, 1));
-    r.prepend(img); return r;
-  }));
-}
-
-$('#pf-form').onsubmit = async e => {
-  e.preventDefault();
-  const m = $('#pf-msg'), file = $('#pf-f').files[0], title = $('#pf-t').value.trim(), description = $('#pf-d').value.trim();
-  if (!title) return say(m, 'Escreve um título.', 1);
-  if (!editing && !file) return say(m, 'Escolhe uma imagem.', 1);
-  if (file && file.size > 5 * 1024 * 1024) return say(m, 'A imagem deve ter no máximo 5 MB.', 1);
-  let image_url = editing && editing.image_url;
-  if (file) {
-    const path = Date.now() + '-' + file.name.replace(/[^\w.-]/g, '_');
-    const up = await sb.storage.from('portfolio').upload(path, file);
-    if (up.error) return say(m, 'Não foi possível enviar a imagem.', 1);
-    image_url = sb.storage.from('portfolio').getPublicUrl(path).data.publicUrl;
-  }
-  const q = editing ? sb.from('portfolio').update({ title, description, image_url }).eq('id', editing.id)
-                    : sb.from('portfolio').insert({ title, description, image_url });
-  const { error } = await q;
-  if (error) return say(m, 'Não foi possível guardar.', 1);
-  say(m, 'Trabalho guardado.'); resetPf(); loadPf();
-};
+      const path
