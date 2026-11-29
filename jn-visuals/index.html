@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JN VISUALS | Design e visuais para gaming e esports</title>
+<meta name="description" content="Design e visuais para gaming e esports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="JN VISUALS">
+    <!-- Coloca a tua logo em assets/logo.png -->
+    <img src="assets/logo.png" alt="JN VISUALS" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'JN VISUALS'}))">
+  </a>
+  <nav>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#feedbacks">Feedbacks</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Damos vida à tua identidade visual.</h1>
+      <p>Criamos logos, banners, overlays e conteúdos visuais para jogadores, equipas e comunidades de gaming e esports.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contacto">Entrar em contacto</a>
+        <a class="btn ghost" href="#feedbacks">Ver feedbacks</a>
+      </div>
+    </div>
+    <div class="hero-visual" id="hero-visual" aria-hidden="true"></div>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfólio</h2>
+    <div class="grid" id="pf-grid"><p class="muted">A carregar trabalhos…</p></div>
+  </section>
+
+  <section id="feedbacks">
+    <div class="counter"><strong id="fb-count">0</strong><span>FEEDBACKS DADOS</span></div>
+    <h2>Feedbacks</h2>
+    <div class="fb-layout">
+      <form id="fb-form" class="card" novalidate>
+        <h3>Deixa o teu feedback</h3>
+        <label>Nome<input name="name" maxlength="60" required autocomplete="name"></label>
+        <label>Data do jogo<input name="game_date" type="date" required></label>
+        <label>Feedback<textarea name="message" rows="5" maxlength="500" required></textarea></label>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit">Enviar feedback</button>
+        <p id="fb-msg" role="status"></p>
+      </form>
+      <div id="fb-list" class="fb-list"></div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="actions center">
+      <a class="btn wa" id="btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ig" id="btn-ig" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/logo.png" alt="" onerror="this.remove()">
+  <span>© <span id="year"></span> JN VISUALS</span>
+</footer>
+
+<script src="js/protect.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/feedbacks.js"></script>
+</body>
+</html>
