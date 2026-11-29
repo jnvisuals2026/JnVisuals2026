@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administração | JN VISUALS</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="admin">
+  <h1>Administração</h1>
+  <form id="login" class="card" onsubmit="return false">
+    <h3>Entrar</h3>
+    <label>Email<input id="email" type="email" required autocomplete="username"></label>
+    <label>Palavra-passe<input id="pass" type="password" required autocomplete="current-password"></label>
+    <button class="btn primary" type="submit">Entrar</button>
+    <p id="lmsg" class="msg err"></p>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="actions"><a class="btn ghost" href="index.html">Ver site</a><button class="btn danger" id="logout">Sair</button></div>
+    <div class="tabs">
+      <button class="btn on" data-tab="pf">Portfólio</button>
+      <button class="btn" data-tab="fb">Feedbacks</button>
+    </div>
+
+    <section id="tab-pf" style="padding:0">
+      <form id="pf-form" class="card">
+        <h3 id="pf-title">Novo trabalho</h3>
+        <label>Título<input id="pf-t" maxlength="80" required></label>
+        <label>Descrição<textarea id="pf-d" rows="3" maxlength="300"></textarea></label>
+        <label>Foto ou vídeo<input id="pf-f" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></label>
+        <div class="actions"><button class="btn primary" type="submit">Guardar</button><button class="btn ghost" type="button" id="pf-cancel" hidden>Cancelar edição</button></div>
+        <p id="pf-msg" class="msg" role="status"></p>
+      </form>
+      <div id="pf-list"></div>
+    </section>
+
+    <section id="tab-fb" style="padding:0" hidden><div id="fb-admin"></div></section>
+  </div>
+</main>
+<script src="js/protect.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
