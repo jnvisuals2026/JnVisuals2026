@@ -1,0 +1,7 @@
+// >>> PREENCHE OS 3 VALORES EM FALTA <<<
+const CONFIG = {
+  SUPABASE_URL: "https://oewrotnyldjvidxpbzsi.supabase.co",
+  SUPABASE_ANON_KEY: "COLA_AQUI_A_CHAVE_ANON",
+  WHATSAPP: "COLA_AQUI_O_NUMERO",
+  INSTAGRAM: "COLA_AQUI_O_USERNAME"
+};
