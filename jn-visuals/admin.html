@@ -45,5 +45,21 @@
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
 <script src="js/admin.js"></script>
+<script>
+(function () {
+  var r = [];
+  r.push('biblioteca: ' + (typeof supabase !== 'undefined' ? 'ok' : 'FALHOU'));
+  r.push('config.js: ' + (typeof CONFIG !== 'undefined' ? 'ok' : 'FALHOU'));
+  if (typeof CONFIG !== 'undefined') {
+    r.push('URL: ' + (/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(CONFIG.SUPABASE_URL) ? 'ok' : 'INVALIDO (' + String(CONFIG.SUPABASE_URL).slice(0, 30) + ')'));
+    r.push('chave: ' + (String(CONFIG.SUPABASE_ANON_KEY).length > 40 ? 'ok' : 'INVALIDA'));
+  }
+  r.push('ligacao: ' + (typeof sb !== 'undefined' ? 'ok' : 'FALHOU'));
+  var d = document.createElement('pre');
+  d.style.cssText = 'color:#8b98ba;font-size:12px;margin-top:20px;white-space:pre-wrap';
+  d.textContent = 'Diagnóstico: ' + r.join(' | ');
+  document.querySelector('.admin').appendChild(d);
+})();
+</script>
 </body>
 </html>
